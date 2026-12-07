@@ -118,6 +118,13 @@ def block(b):
 TPL = '''<!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Google Tag Manager (GTM-5JBCLDPQ) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5JBCLDPQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title} · Giusto Estratégia e Comunicação</title>
@@ -141,7 +148,7 @@ TPL = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="case.css">
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/eventos.js"></script>
 </head>
