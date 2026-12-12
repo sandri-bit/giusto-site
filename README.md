@@ -18,3 +18,10 @@ Site estático, publicado na Vercel a partir da branch `main`.
 - Tipos de bloco: `title`, `full`, `duo`, `trio`, `mosaic`, `track` (faixa horizontal, fora de uso), `reels` (celular plano), `video`, `feed` (carrossel que passa para o lado num celular plano), `screen` (apresentação passando num monitor de traço fino), `stats`, `quote`. Imagens aparecem sempre inteiras, sem corte.
 - Para publicar um case novo: incluir no JSON, rodar o gerador e ligar o card da home ao `cases/<slug>`.
 - `_fonte/` não vai para o site (`.vercelignore`).
+
+## SEO
+- `robots.txt` e `sitemap.xml` ficam na raiz e são gerados pelo mesmo `python _fonte/gerar_cases.py` (home, cases publicados e privacidade). Rodar de novo sempre que entrar ou sair um case.
+- Título da aba dos cases: "Título · Tipo para Cliente | Giusto", montado pelo gerador a partir de `cat` e `client` do JSON.
+- Cada case leva dados estruturados (CreativeWork + BreadcrumbList); a home leva os da agência (ProfessionalService: endereço, telefone, sócios, redes). Ao mudar endereço, telefone ou sócios, atualizar o bloco `application/ld+json` do `index.html`.
+- A frase de abertura da home (`#stmt`) é o H1 da página; não deve haver outro H1 na home.
+- Endereços antigos do site no Wix que ainda aparecem no Google (lista do Search Console em 12/12/2026) redirecionam de forma permanente (301/308) no `vercel.json`, para as páginas novas equivalentes. Não remover.

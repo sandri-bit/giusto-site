@@ -28,6 +28,54 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="facebook-domain-verification" content="aqzcj2xt6qx31xhq01fikx70zzvbr1" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://giusto.ag/#giusto",
+      "name": "Giusto Estratégia e Comunicação",
+      "alternateName": "Giusto",
+      "description": "Agência 360° de Lajeado/RS. Estratégia, criatividade e IA trabalhando juntas para a sua marca vender mais.",
+      "url": "https://giusto.ag/",
+      "logo": "https://giusto.ag/img/logo-xl.png",
+      "image": "https://giusto.ag/img/og-capa.jpg",
+      "telephone": "+55 51 3376-8925",
+      "email": "contato@giusto.ag",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Piraí, 300 - São Cristóvão",
+        "addressLocality": "Lajeado",
+        "addressRegion": "RS",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Vale do Taquari"},
+        {"@type": "State", "name": "Rio Grande do Sul"}
+      ],
+      "founder": [
+        {"@type": "Person", "name": "Giovani Marasca", "jobTitle": "Sócio · Diretor de Estratégia e Planejamento"},
+        {"@type": "Person", "name": "Douglas Sandri", "jobTitle": "Sócio · Diretor de Negócios / Atendimento"},
+        {"@type": "Person", "name": "Dan Cristian", "jobTitle": "Sócio · Diretor de Criação"}
+      ],
+      "knowsAbout": ["Branding", "Publicidade", "Marketing digital", "Redes sociais", "Tráfego pago", "SEO", "Marketing político", "Campanha eleitoral", "Inteligência artificial"],
+      "sameAs": [
+        "https://www.instagram.com/giusto.ag/",
+        "https://www.linkedin.com/company/giusto-ag/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://giusto.ag/#site",
+      "url": "https://giusto.ag/",
+      "name": "Giusto",
+      "inLanguage": "pt-BR",
+      "publisher": {"@id": "https://giusto.ag/#giusto"}
+    }
+  ]
+}
+</script>
 <style>
 /* Ajustes do site publicado (fora do artifact): cases com página própria (cases/); Vida de Sorte ainda sem clique */
 .card.off{cursor:default}
@@ -116,10 +164,10 @@ h1,h2,h3{margin:0;font-weight:300;text-wrap:balance}
 .statement{padding-block:clamp(110px,14vw,200px) clamp(80px,9vw,140px)}
 .statement .lbl{margin-bottom:36px;display:flex;align-items:center;gap:10px}
 .statement .lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
-.statement h2{font-size:clamp(38px,5.6vw,92px);line-height:1.02;letter-spacing:-.035em;max-width:17ch}
-.statement h2 .w{color:#d4d4cf;transition:color .3s}
-.statement h2 .w.on{color:var(--ink)}
-.statement h2 .w.g.on{color:var(--grey)}
+.statement h1{font-size:clamp(38px,5.6vw,92px);line-height:1.02;letter-spacing:-.035em;max-width:17ch}
+.statement h1 .w{color:#d4d4cf;transition:color .3s}
+.statement h1 .w.on{color:var(--ink)}
+.statement h1 .w.g.on{color:var(--grey)}
 .statement .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:72px}
 .statement .cols p{grid-column:7 / span 4;margin:0;color:var(--grey-2);font-size:18px;max-width:44ch}
 .statement .cols .lnk{grid-column:11 / span 2;align-self:end;justify-self:end}
@@ -395,7 +443,7 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   .rv{translate:0 0}
-  .statement h2 .w{color:var(--ink)}.statement h2 .w.g{color:var(--grey)}
+  .statement h1 .w{color:var(--ink)}.statement h1 .w.g{color:var(--grey)}
 }
 </style>
 
@@ -434,7 +482,7 @@ footer a:hover{color:var(--ink)}
   <!-- STATEMENT -->
   <section class="statement wrap">
     <div class="lbl">Quem somos</div>
-    <h2 id="stmt"><span data-g="0">Estratégia, criatividade e IA trabalhando juntas</span> <span data-g="1">para a sua marca vender mais.</span></h2>
+    <h1 id="stmt"><span data-g="0">Estratégia, criatividade e IA trabalhando juntas</span> <span data-g="1">para a sua marca vender mais.</span></h1>
     <div class="cols">
       <p>Somos uma agência 360° de Lajeado. Planejamos, criamos e colocamos na rua campanhas, marcas e conteúdo, e usamos inteligência artificial para entregar mais rápido, testar mais e errar menos.</p>
       <a class="ul lnk" href="#trabalhos">Ver trabalhos ↓</a>
