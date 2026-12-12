@@ -115,6 +115,66 @@ def block(b):
     raise ValueError(t)
 
 
+# SEO: título da aba com tipo de trabalho e cliente, dados estruturados e sitemap
+SITE = 'https://giusto.ag'
+CAT_SEO = {'Campanha': 'Campanha', 'Branding': 'Branding', 'Evento': 'Evento', 'Política': 'Campanha eleitoral'}
+
+
+def seo_title(c):
+    cat = CAT_SEO.get(c['cat'], c['cat'])
+    if c['cat'] == 'Política' or c['client'].lower() in c['title'].lower():
+        return f"{c['title']} · {cat} | Giusto"
+    return f"{c['title']} · {cat} para {c['client']} | Giusto"
+
+
+def jsonld(c):
+    url = f"{SITE}/cases/{c['slug']}"
+    data = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'CreativeWork',
+                '@id': url + '#case',
+                'name': c['title'],
+                'headline': f"{c['title']} · {c['client']}",
+                'description': c['desc'],
+                'url': url,
+                'image': f"{SITE}/img/og/{c['slug']}.jpg",
+                'genre': CAT_SEO.get(c['cat'], c['cat']),
+                'keywords': ', '.join(c.get('tags', [])),
+                'inLanguage': 'pt-BR',
+                'temporalCoverage': c['year'],
+                'sourceOrganization': {'@type': 'Organization', 'name': c['client']},
+                'creator': {'@id': SITE + '/#giusto'},
+                'publisher': {'@type': 'ProfessionalService', '@id': SITE + '/#giusto', 'name': 'Giusto Estratégia e Comunicação', 'url': SITE + '/'},
+            },
+            {
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'Giusto', 'item': SITE + '/'},
+                    {'@type': 'ListItem', 'position': 2, 'name': 'Trabalhos', 'item': SITE + '/#trabalhos'},
+                    {'@type': 'ListItem', 'position': 3, 'name': c['title'], 'item': url},
+                ],
+            },
+        ],
+    }
+    txt = json.dumps(data, ensure_ascii=False, indent=1).replace('</', '<\\/')
+    return '<script type="application/ld+json">\n' + txt + '\n</script>'
+
+
+def sitemap(cases):
+    """sitemap.xml e robots.txt na raiz: home, cases publicados e privacidade."""
+    import datetime
+    hoje = datetime.date.today().isoformat()
+    urls = [(SITE + '/', '1.0'), *[(f"{SITE}/cases/{c['slug']}", '0.8') for c in cases], (SITE + '/privacidade', '0.2')]
+    body = ''.join(f'  <url><loc>{u}</loc><lastmod>{hoje}</lastmod><priority>{p}</priority></url>\n' for u, p in urls)
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')
+    open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
+        f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    print('ok sitemap.xml e robots.txt')
+
+
 TPL = '''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -127,7 +187,7 @@ TPL = '''<!doctype html>
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} · Giusto Estratégia e Comunicação</title>
+<title>{seo_title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://giusto.ag/cases/{slug}">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
@@ -144,6 +204,7 @@ TPL = '''<!doctype html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+{jsonld}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@300;400;500;600&display=swap">
@@ -229,12 +290,13 @@ def main():
         hero_html = (f'<video src="../{e(hero)}" poster="../{e(c.get("hero_poster", ""))}" muted loop playsinline autoplay data-auto></video>'
                      if hero.endswith('.mp4') else img(hero, c.get('hero_alt', c['title']), lazy=False))
         page = TPL.format(
-            title=e(c['title']), desc=e(c['desc']), slug=e(c['slug']), client=e(c['client']), cover=e(c['cover']),
+            title=e(c['title']), seo_title=e(seo_title(c)), jsonld=jsonld(c), desc=e(c['desc']), slug=e(c['slug']), client=e(c['client']), cover=e(c['cover']),
             cat=e(c['cat']), year=e(c['year']), scope=e(c['scope']), hero=hero_html, har=har, lead=e(c['lead']), cols=cols,
             blocks='\n'.join(block(b) for b in c['blocks']),
             nslug=e(n['slug']), nclient=e(n['client']), ntitle=e(n['title']), nimg=img(n['cover'], n['title']))
         open(os.path.join(ROOT, 'cases', c['slug'] + '.html'), 'w', encoding='utf-8').write(page)
         print('ok', c['slug'])
+    sitemap(cases)
 
 
 if __name__ == '__main__':
