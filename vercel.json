@@ -2,6 +2,66 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
-    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/sobre",
+      "destination": "/#socios",
+      "permanent": true
+    },
+    {
+      "source": "/servicos",
+      "destination": "/#servicos",
+      "permanent": true
+    },
+    {
+      "source": "/clientes",
+      "destination": "/#trabalhos",
+      "permanent": true
+    },
+    {
+      "source": "/vivaplenamenteemmovimento",
+      "destination": "/cases/cron-movimento",
+      "permanent": true
+    },
+    {
+      "source": "/alaf",
+      "destination": "/cases/alaf",
+      "permanent": true
+    },
+    {
+      "source": "/paoevinho",
+      "destination": "/cases/pao-e-vinho",
+      "permanent": true
+    },
+    {
+      "source": "/expomu%C3%A7um",
+      "destination": "/cases/expomucum",
+      "permanent": true
+    },
+    {
+      "source": "/expomucum",
+      "destination": "/cases/expomucum",
+      "permanent": true
+    },
+    {
+      "source": "/cafe-vitto",
+      "destination": "/#trabalhos",
+      "permanent": true
+    },
+    {
+      "source": "/vidadesorte",
+      "destination": "/#trabalhos",
+      "permanent": true
+    }
   ]
 }

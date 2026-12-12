@@ -24,3 +24,4 @@ Site estático, publicado na Vercel a partir da branch `main`.
 - Título da aba dos cases: "Título · Tipo para Cliente | Giusto", montado pelo gerador a partir de `cat` e `client` do JSON.
 - Cada case leva dados estruturados (CreativeWork + BreadcrumbList); a home leva os da agência (ProfessionalService: endereço, telefone, sócios, redes). Ao mudar endereço, telefone ou sócios, atualizar o bloco `application/ld+json` do `index.html`.
 - A frase de abertura da home (`#stmt`) é o H1 da página; não deve haver outro H1 na home.
+- Endereços antigos do site no Wix que ainda aparecem no Google (lista do Search Console em 12/12/2026) redirecionam de forma permanente (301/308) no `vercel.json`, para as páginas novas equivalentes. Não remover.
