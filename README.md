@@ -25,3 +25,7 @@ Site estático, publicado na Vercel a partir da branch `main`.
 - Cada case leva dados estruturados (CreativeWork + BreadcrumbList); a home leva os da agência (ProfessionalService: endereço, telefone, sócios, redes). Ao mudar endereço, telefone ou sócios, atualizar o bloco `application/ld+json` do `index.html`.
 - A frase de abertura da home (`#stmt`) é o H1 da página; não deve haver outro H1 na home.
 - Endereços antigos do site no Wix que ainda aparecem no Google (lista do Search Console em 12/12/2026) redirecionam de forma permanente (301/308) no `vercel.json`, para as páginas novas equivalentes. Não remover.
+
+## IndexNow
+- A cada publicação em produção, o GitHub Action `.github/workflows/indexnow.yml` envia as URLs do `sitemap.xml` ao IndexNow (Bing e outros). O Google não usa o IndexNow; para ele vale o sitemap no Search Console.
+- A chave fica no arquivo `8576ae5fd1c2e56b2c2d5afc54a109cd.txt` na raiz. **Não remover nem trocar**, e levar junto em qualquer site novo neste domínio.

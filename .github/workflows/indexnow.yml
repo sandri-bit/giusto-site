@@ -1,0 +1,31 @@
+# Avisa o IndexNow (Bing e outros buscadores) das páginas do sitemap a cada publicação em produção na Vercel.
+# Padrão do POP 06 da Giusto (SEO e Busca nas IAs). Também pode ser rodado à mão em Actions > IndexNow > Run workflow.
+name: IndexNow
+on:
+  deployment_status:
+  workflow_dispatch:
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://giusto.ag
+      HOST: giusto.ag
+      KEY: 8576ae5fd1c2e56b2c2d5afc54a109cd
+    steps:
+      - name: Enviar as URLs do sitemap ao IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.request
+          site, host, key = os.environ['SITE'], os.environ['HOST'], os.environ['KEY']
+          time.sleep(20)  # dá tempo da Vercel propagar a nova versão
+          xml = urllib.request.urlopen(site + '/sitemap.xml', timeout=30).read().decode('utf-8')
+          urls = re.findall(r'<loc>(.*?)</loc>', xml)
+          print(len(urls), 'URLs no sitemap')
+          body = json.dumps({'host': host, 'key': key, 'keyLocation': f'{site}/{key}.txt', 'urlList': urls}).encode('utf-8')
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print('IndexNow respondeu', r.status)
+              if r.status not in (200, 202):
+                  raise SystemExit(1)
+          PY
