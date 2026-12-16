@@ -19,6 +19,15 @@ Site estático, publicado na Vercel a partir da branch `main`.
 - Para publicar um case novo: incluir no JSON, rodar o gerador e ligar o card da home ao `cases/<slug>`.
 - `_fonte/` não vai para o site (`.vercelignore`).
 
+## Blog
+- Endereços: `giusto.ag/blog` (lista) e `giusto.ag/blog/<slug>` (artigo). Feed RSS em `/blog/feed.xml`.
+- Cada artigo é um arquivo Markdown em `_fonte/blog/` com cabeçalho (title, slug, date, autores, categoria, descricao, resumo, tags, faq, newsletter opcional, capa opcional, `publicado: false` para esconder).
+- Gerar: `python _fonte/gerar_blog.py`. Ele monta `blog/*.html`, o feed, as capas tipográficas (`img/blog/<slug>.webp`), as imagens de compartilhamento (`img/og/blog-<slug>.jpg`) e atualiza o `sitemap.xml`. Não editar os HTML de `blog/` à mão.
+- Autores (os três sócios) e categorias (Negócios, Marca, Digital, IA) ficam no topo do `gerar_blog.py`.
+- SEO de cada artigo: título "Título | Blog da Giusto", descrição até ~155 caracteres, canonical, Open Graph de artigo, JSON-LD BlogPosting + BreadcrumbList + FAQPage, um H1, resumo no início e perguntas frequentes no fim.
+- Estilo: `/cases/case.css` (base) + `/blog/blog.css`; script em `/blog/blog.js`.
+- Newsletter: o formulário só grava quando o `<form data-news>` tiver `data-endpoint`; sem ele, avisa "Inscrições abrem em breve".
+
 ## SEO
 - `robots.txt` e `sitemap.xml` ficam na raiz e são gerados pelo mesmo `python _fonte/gerar_cases.py` (home, cases publicados e privacidade). Rodar de novo sempre que entrar ou sair um case.
 - Título da aba dos cases: "Título · Tipo para Cliente | Giusto", montado pelo gerador a partir de `cat` e `client` do JSON.
