@@ -163,11 +163,22 @@ def jsonld(c):
 
 
 def sitemap(cases):
-    """sitemap.xml e robots.txt na raiz: home, cases publicados e privacidade."""
+    """sitemap.xml e robots.txt na raiz: home, cases publicados, blog e privacidade."""
     import datetime
     hoje = datetime.date.today().isoformat()
-    urls = [(SITE + '/', '1.0'), *[(f"{SITE}/cases/{c['slug']}", '0.8') for c in cases], (SITE + '/privacidade', '0.2')]
-    body = ''.join(f'  <url><loc>{u}</loc><lastmod>{hoje}</lastmod><priority>{p}</priority></url>\n' for u, p in urls)
+    urls = [(SITE + '/', '1.0', hoje), *[(f"{SITE}/cases/{c['slug']}", '0.8', hoje) for c in cases]]
+    # blog: página inicial e artigos publicados (com a data de cada artigo), lidos de _fonte/blog
+    try:
+        sys.path.insert(0, os.path.join(ROOT, '_fonte'))
+        import gerar_blog
+        posts = gerar_blog.ler_posts()
+        if posts:
+            urls.append((SITE + '/blog', '0.7', posts[0]['date'].isoformat()))
+            urls += [(f"{SITE}/blog/{p['slug']}", '0.6', str(p.get('atualizado') or p['date'].isoformat())) for p in posts]
+    except ImportError:
+        pass
+    urls.append((SITE + '/privacidade', '0.2', hoje))
+    body = ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>\n' for u, p, d in urls)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
@@ -227,6 +238,7 @@ TPL = '''<!doctype html>
     <a href="../#ia">IA</a>
     <a href="../#servicos">Serviços</a>
     <a href="../#socios">Sócios</a>
+    <a href="../blog">Blog</a>
   </nav>
   <a class="cc" href="https://central.giusto.ag" target="_blank" rel="noopener"><span class="lock" aria-hidden="true"></span><span class="full">Central do Cliente</span><span class="short">Central</span></a>
   <a class="go" href="../#contato">Contato</a>
@@ -268,7 +280,7 @@ TPL = '''<!doctype html>
   <img src="../img/logo-xl.png" alt="giusto.">
   <span class="motto">O mundo é dos justos<i>.</i></span>
   <span>© 2026 Giusto Estratégia e Comunicação</span>
-  <div class="links"><a href="https://www.instagram.com/giusto.ag/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/giusto-ag/" target="_blank" rel="noopener">LinkedIn</a><a href="https://api.whatsapp.com/send/?phone=555133768925" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="links"><a href="../blog">Blog</a><a href="https://www.instagram.com/giusto.ag/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/giusto-ag/" target="_blank" rel="noopener">LinkedIn</a><a href="https://api.whatsapp.com/send/?phone=555133768925" target="_blank" rel="noopener">WhatsApp</a></div>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>

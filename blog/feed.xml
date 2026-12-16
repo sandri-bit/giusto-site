@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Blog da Giusto</title>
+  <link>https://giusto.ag/blog</link>
+  <description>Marca, negócios, digital e IA, pelos sócios da Giusto.</description>
+  <language>pt-BR</language>
+  <lastBuildDate>Wed, 16 Dec 2026 12:46:28 +0000</lastBuildDate>
+  <atom:link href="https://giusto.ag/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Busca nas IAs: como fazer sua empresa aparecer quando o cliente pergunta ao ChatGPT</title>
+    <link>https://giusto.ag/blog/busca-nas-ias-como-aparecer-no-chatgpt</link>
+    <guid isPermaLink="true">https://giusto.ag/blog/busca-nas-ias-como-aparecer-no-chatgpt</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 -0300</pubDate>
+    <category>Digital</category>
+    <dc:creator>Douglas Sandri</dc:creator>
+    <description>O cliente agora pergunta para a IA antes de pesquisar no Google. Veja o que faz uma empresa ser citada nas respostas e por onde começar.</description>
+  </item>
+  <item>
+    <title>Marca não é logotipo: 5 sinais de que está na hora de rever a sua</title>
+    <link>https://giusto.ag/blog/marca-nao-e-logotipo</link>
+    <guid isPermaLink="true">https://giusto.ag/blog/marca-nao-e-logotipo</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 -0300</pubDate>
+    <category>Marca</category>
+    <dc:creator>Dan Cristian</dc:creator>
+    <description>Trocar o logotipo raramente resolve. Veja os sinais de que o problema está na marca como um todo e o que olhar antes de mexer no visual.</description>
+  </item>
+  <item>
+    <title>IA na agência: o que muda para o cliente e o que continua igual</title>
+    <link>https://giusto.ag/blog/ia-na-agencia-o-que-muda-para-o-cliente</link>
+    <guid isPermaLink="true">https://giusto.ag/blog/ia-na-agencia-o-que-muda-para-o-cliente</guid>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 -0300</pubDate>
+    <category>IA</category>
+    <dc:creator>Giovani Marasca, Douglas Sandri, Dan Cristian</dc:creator>
+    <description>A inteligência artificial já faz parte do processo da Giusto. Os sócios contam o que isso muda no prazo, no custo e na qualidade, e o que não muda.</description>
+  </item>
+</channel>
+</rss>
